@@ -69,20 +69,14 @@ const sum = odds.reduce((acc, curr) => acc + curr, 0);
 const average = sum / odds.length;
 console.log("Average of the odds:", average.toFixed(2));
 // 3.
-for (const [key, value] of Object.entries(game.odds)) {
-  let result = `Odd of`;
-  // console.log('KEY', game[key])
+type TeamKey = "team1" | "team2";
 
-  if (key === "x") {
-    result += ` draw: ${value}`;
-  } else if (key === "team1") {
-    result += ` victory ${game.team1}: ${value}`;
-  } else if (key === "team2") {
-    result += ` victory ${game.team2}: ${value}`;
-  }
+for (const [team, odd] of Object.entries(game.odds)) {
+  let teamStr = team === "x" ? "draw" : `victory ${game[team as TeamKey]}`;
 
-  console.log(result);
+  console.log(`Odd of ${teamStr}: ${odd}`);
 }
+
 // Bonus
 let scorers: any = {};
 game.scored.forEach((player, index) => {
