@@ -1,3 +1,4 @@
+import { restaurant as r } from "./data.ts";
 /**
  * NOTES:
  *  - Map can have different types of keys (eg. arrays, strings.. etc)
@@ -34,9 +35,9 @@ restauMap
   .set(true, "We are open :D")
   .set(false, "We are closed :(");
 
-console.log("", restauMap.get("name"));
-console.log("", restauMap.get(true));
-console.log("", restauMap.get(1));
+console.log("Get name (key): ", restauMap.get("name"));
+console.log("Get true (key): ", restauMap.get(true));
+console.log("Get 1 (key): ", restauMap.get(1));
 
 const time = 21;
 
@@ -104,9 +105,41 @@ console.log("restauMap size: ", getCurrentSize(restauMap));
 // We explicitly declare these types because TypeScript cannot always
 // correctly infer mixed key types from the entries passed to Map().
 
-const quesMap = new Map<string | number, string>([
+const quesMap = new Map<any, any>([
   ["question", "What is the best programming language in the world?"],
   [1, "C"],
   [2, "Java"],
   [3, "JavaScript"],
+  ["correct", 3],
+  [true, "Correct 🥳"],
+  [false, "Try again!"],
 ]);
+
+// Question Map
+console.log("Question Map: ", quesMap);
+
+// Convert Object to Map
+console.log(Object.entries(r.openingHours));
+const hoursMap = new Map(Object.entries(r.openingHours));
+console.log("Converted Object to Map (openingHours): ", hoursMap);
+
+// Quiz app:
+console.log(quesMap.get("question"));
+
+// destructuring and logging the answer options
+for (const [key, value] of quesMap) {
+  if (typeof key === "number") console.log(`Answer ${key}: ${value}`);
+}
+
+const answerQuiz = 3;
+function getCorrectAnswer(answer: any) {
+  const isCorrect = quesMap.get("correct") === answer;
+  return quesMap.get(isCorrect);
+}
+
+console.log(getCorrectAnswer(answerQuiz));
+
+// Convert Map to Array
+console.log("Converted Map to Array: ", [...quesMap]);
+console.log("Converted Map to Array (keys only): ", [...quesMap.keys()]);
+console.log("Converted Map to Array (values only): ", [...quesMap.values()]);
