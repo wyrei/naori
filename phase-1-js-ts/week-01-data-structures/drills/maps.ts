@@ -87,3 +87,26 @@ const arrKey = [1, 2];
 restauMap.set(arrKey, "Test");
 console.log("Added a new array key: ", arrKey);
 console.log("restauMap size: ", getCurrentSize(restauMap));
+
+/**
+ * ! Maps: iteration
+ *  first position: key
+ *  second position: value
+ *
+ *! - the Map constructor needs a consistent key type (K) and value type (V).
+ */
+
+// Map<KeyType, ValueType>
+//
+// string | number means the key can be either a string OR a number.
+// The second string means every value must be a string.
+//
+// We explicitly declare these types because TypeScript cannot always
+// correctly infer mixed key types from the entries passed to Map().
+
+const quesMap = new Map<string | number, string>([
+  ["question", "What is the best programming language in the world?"],
+  [1, "C"],
+  [2, "Java"],
+  [3, "JavaScript"],
+]);
