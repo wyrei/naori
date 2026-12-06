@@ -1,0 +1,89 @@
+/**
+ * NOTES:
+ *  - Map can have different types of keys (eg. arrays, strings.. etc)
+ *  - set() and get()
+ *  - has() - to check if it contains a certain key  / object also has 'hasOwnProperty'
+ *  - delete() - to remove a value using their key (eg. setName.delete('color'))
+ */
+
+// reusable
+function getCurrentSize(map: any) {
+  return map.size;
+}
+
+// creation of new Map restaurant
+const restauMap = new Map();
+restauMap.set("name", "Classico Italiano");
+restauMap.set(1, "Firenze, Italy");
+
+/**
+ * returns -> 
+ * Map(3) {
+ *  'name' => 'Classico Italiano',
+ *  1 => 'Firenze, Italy',
+ *  2 => 'Lisbon, Portugal'
+}
+ */
+
+console.log(restauMap.set(2, "Lisbon, Portugal"));
+
+restauMap
+  .set("categories", ["Italian", "Pizzeria", "Vegeterian", "Organic"])
+  .set("open", 11)
+  .set("close", 23)
+  .set(true, "We are open :D")
+  .set(false, "We are closed :(");
+
+console.log("", restauMap.get("name"));
+console.log("", restauMap.get(true));
+console.log("", restauMap.get(1));
+
+const time = 21;
+
+// returns -> We are open :D
+console.log(
+  `Is restauMap still open at ${time}: `,
+  restauMap.get(time > restauMap.get("open") && time < restauMap.get("close")),
+);
+
+// returns -> true
+console.log(
+  'Does the restauMap has "categories" key: ',
+  restauMap.has("categories"),
+);
+
+// delete
+// will delete the number 2 key which contains the value
+// of Lisbon, Portugal
+restauMap.delete(2);
+
+console.log("Deleted number 2 key: ", restauMap);
+
+// array as keys
+restauMap.set([1, 2], "Test");
+console.log("Added array as keys: ", restauMap);
+
+console.log("restauMap size: ", getCurrentSize(restauMap));
+
+// returns -> undefined
+/**
+ * Explanation:
+ *! A Map finds keys by identity, not by appearance. It compares keys almost exactly like ===:
+ *!  - Primitives (strings, numbers, booleans) are compared by value.
+ *!    Every "open" is the same "open", so get("open") finds the key you set.
+ *!  - Objects and arrays are compared by reference,
+ *!    meaning which object in memory it is, not what's inside.
+ */
+console.log(
+  "Using an array ([1,2]) directly to get the value: ",
+  restauMap.get([1, 2]),
+);
+
+/**
+ * ! to overcome the undefined:
+ *   - we define the variable coz it will refer to the same place in the memory
+ */
+const arrKey = [1, 2];
+restauMap.set(arrKey, "Test");
+console.log("Added a new array key: ", arrKey);
+console.log("restauMap size: ", getCurrentSize(restauMap));
