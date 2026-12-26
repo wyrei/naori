@@ -49,3 +49,68 @@ console.log("new String: ", new String("jonas"));
 console.log("typeof: ", typeof new String("jonas"));
 
 //////////////////////////////////////////////
+let passenger = "joNaS";
+const passengerLower = passenger.toLowerCase();
+const passengerCorrect = passenger[0].toUpperCase() + passengerLower.slice(1);
+console.log("Passenger:", passenger);
+console.log("Passenger Correct:", passengerCorrect);
+
+// Comparing Emails
+const email = "hello@jonas.io";
+const loginEmail = " Hello@Jonas.Io\n";
+
+console.log("REGULAR EMAIL: ", email);
+console.log("LOGIN EMAIL WITH SPACES: ", loginEmail);
+
+const normalizedEmail = loginEmail.toLowerCase().trim();
+console.log(email === normalizedEmail);
+
+// Replacing
+const priceGB = "288,97£";
+const priceUS = priceGB.replace("£", "$").replace(",", ".");
+console.log("priceGB to priceUS: ", priceUS);
+
+const announcement =
+  "All passengers come to boarding door 2. Boarding door 23!";
+
+// console.log("REPLACE ALL door -> gate: ", announcement.replace("door", "gate"));
+// REGULAR EXPRESSION
+console.log("USING REGEX: ", announcement.replace(/door/g, "gate"));
+
+/**
+ * BOOLEAN
+ * - includes
+ * - startsWith
+ */
+
+const planeNeo = "Airbus 320neo";
+console.log(
+  `using includes - ${planeNeo} includes A320?: `,
+  planeNeo.includes("A320"),
+);
+console.log(
+  `using includes - ${planeNeo} includes Boeing?: `,
+  planeNeo.includes("Boeing"),
+);
+console.log(
+  `using includes - ${planeNeo} includes Air?: `,
+  planeNeo.includes("Air"),
+);
+
+if (planeNeo.startsWith("Airbus") && planeNeo.endsWith("neo")) {
+  console.log("Part of the NEW Airbus family");
+}
+
+// Practice exercise
+const checkBaggage = function (items: string) {
+  const baggage = items.toLowerCase();
+
+  if (baggage.includes("knife") || baggage.includes("gun")) {
+    console.log("You are NOT allowed");
+  } else {
+    console.log("Welcome aboard!");
+  }
+};
+
+checkBaggage("I have a laptop, some food, and a pocket knife");
+checkBaggage("Socks and camera");
